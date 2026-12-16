@@ -12,12 +12,14 @@ document.addEventListener("DOMContentLoaded", function () {
   btn.addEventListener("click", function (e) {
     e.preventDefault();
 
-    const isHidden = (menu.style.display === "none" || menu.style.display === "");
+    const isHidden = menu.hasAttribute("hidden") || (menu.style.display === "none" || menu.style.display === "");
     if (isHidden) {
+      menu.removeAttribute("hidden");
       menu.style.display = "flex";
       btn.setAttribute("aria-expanded", "true");
       btn.textContent = "✕";
     } else {
+      menu.setAttribute("hidden", "");
       menu.style.display = "none";
       btn.setAttribute("aria-expanded", "false");
       btn.textContent = "☰";
@@ -27,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // close when clicking a link
   menu.querySelectorAll("a").forEach(a => {
     a.addEventListener("click", function () {
+      menu.setAttribute("hidden", "");
       menu.style.display = "none";
       btn.setAttribute("aria-expanded", "false");
       btn.textContent = "☰";

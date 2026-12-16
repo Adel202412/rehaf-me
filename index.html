@@ -5,6 +5,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>REHAF — Systems, Automation, Execution</title>
+  <meta name="description" content="REHAF turns chaos into structure and structure into execution. Process-first. Tools-second. Outcomes protected." />
+  <meta property="og:title" content="REHAF — Systems, Automation, Execution" />
+  <meta property="og:description" content="REHAF turns chaos into structure and structure into execution. Process-first. Tools-second. Outcomes protected." />
 
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap">
@@ -144,6 +147,47 @@
       <div class="muted">Blog comes here (later we can do Markdown).</div>
     </section>
 
+    <section id="game" class="section">
+      <h2>REHAF Retro Snake</h2>
+      <p>A small retro break at the bottom of the page — every target you collect extends <strong>REHAF</strong> across the grid.</p>
+
+      <div class="snakeBox" id="rehafSnakeApp">
+        <div class="snakeHud">
+          <div class="snakeStats">
+            <span>Score: <strong id="snakeScore">0</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Best: <strong id="snakeBest">0</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>Length: <strong id="snakeLength">3</strong></span>
+          </div>
+          <div class="snakeActions">
+            <button type="button" class="snakeCtrlBtn" id="snakePauseBtn" disabled>Pause</button>
+            <button type="button" class="snakeCtrlBtn" id="snakeSoundBtn" aria-pressed="true">Sound: On</button>
+          </div>
+        </div>
+
+        <div class="snakeStage">
+          <canvas class="snakeCanvas" id="snakeCanvas" tabindex="0" aria-label="REHAF Retro Snake board"></canvas>
+          <div class="snakeOverlay" id="snakeOverlay">
+            <span class="snakeOverlay__brand">REHAF.ME</span>
+            <h3 id="snakeOverlayTitle">REHAF Retro Snake</h3>
+            <p id="snakeOverlayText">Eat targets to grow longer and spell REHAF across the board.</p>
+            <button type="button" class="snakePrimaryBtn" id="snakePrimaryBtn">Start Game</button>
+          </div>
+        </div>
+
+        <div class="snakeBottom">
+          <p class="snakeHint">Use Arrow keys, WASD, swipe, or the controls below.</p>
+          <div class="snakeDpad" role="group" aria-label="Directional controls">
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--up" data-dir="up" aria-label="Move up">▲</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--left" data-dir="left" aria-label="Move left">◀</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--down" data-dir="down" aria-label="Move down">▼</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--right" data-dir="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <div>© REHAF</div>
       <div class="muted">REHAF.me is identity + method.</div>
@@ -151,5 +195,6 @@
   </main>
 
   <script src="js/main.js"></script>
+  <script src="js/snake.js" defer></script>
 </body>
 </html>

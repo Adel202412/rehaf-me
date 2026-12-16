@@ -140,6 +140,47 @@
       <div class="muted">المدونة بتكون هنا (لاحقاً بننظمها).</div>
     </section>
 
+    <section id="game" class="section">
+      <h2>ثعبان REHAF الكلاسيكي</h2>
+      <p>استراحة بسيطة أسفل الصفحة — كل هدف تأكله يطيل اسم <strong>REHAF</strong> على اللوحة.</p>
+
+      <div class="snakeBox" id="rehafSnakeApp">
+        <div class="snakeHud">
+          <div class="snakeStats">
+            <span>النقاط: <strong id="snakeScore">0</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>الأفضل: <strong id="snakeBest">0</strong></span>
+            <span aria-hidden="true">·</span>
+            <span>الطول: <strong id="snakeLength">3</strong></span>
+          </div>
+          <div class="snakeActions">
+            <button type="button" class="snakeCtrlBtn" id="snakePauseBtn" disabled>إيقاف مؤقت</button>
+            <button type="button" class="snakeCtrlBtn" id="snakeSoundBtn" aria-pressed="true">الصوت: تشغيل</button>
+          </div>
+        </div>
+
+        <div class="snakeStage">
+          <canvas class="snakeCanvas" id="snakeCanvas" tabindex="0" aria-label="لوحة لعبة ثعبان REHAF"></canvas>
+          <div class="snakeOverlay" id="snakeOverlay">
+            <span class="snakeOverlay__brand">REHAF.ME</span>
+            <h3 id="snakeOverlayTitle">ثعبان REHAF الكلاسيكي</h3>
+            <p id="snakeOverlayText">كلّما أكلت أكثر، يكبر الثعبان ويظهر اسم REHAF على امتداده.</p>
+            <button type="button" class="snakePrimaryBtn" id="snakePrimaryBtn">ابدأ اللعب</button>
+          </div>
+        </div>
+
+        <div class="snakeBottom">
+          <p class="snakeHint">استخدم الأسهم أو WASD أو السحب أو أزرار الاتجاه أدناه.</p>
+          <div class="snakeDpad" role="group" aria-label="أزرار الاتجاه">
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--up" data-dir="up" aria-label="أعلى">▲</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--left" data-dir="left" aria-label="يسار">◀</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--down" data-dir="down" aria-label="أسفل">▼</button>
+            <button type="button" class="snakeDpadBtn snakeDpadBtn--right" data-dir="right" aria-label="يمين">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer">
       <div>© REHAF</div>
       <div class="muted">REHAF.me مساحة تفكير ومنهج.</div>
@@ -147,5 +188,6 @@
   </main>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/snake.js" defer></script>
 </body>
 </html>
